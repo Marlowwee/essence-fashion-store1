@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="CHRONOVA — a curated collection of timeless watches. Find your timepiece.">
+  <title>CHRONOVA — Time, Refined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#10100f;--panel:#181817;--cream:#eee9df;--muted:#a7a197;--gold:#c8a96b;--line:#33312c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}
+    .announcement{text-align:center;padding:10px 16px;background:#c8a96b;color:#171510;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(16,16,15,.94);backdrop-filter:blur(14px);z-index:10}
+    .logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:5px;color:var(--cream);text-decoration:none}.logo span{color:var(--gold)}
+    nav{display:flex;gap:34px}nav a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}nav a:hover{color:var(--gold)}
+    .header-actions{display:flex;align-items:center;gap:20px}.icon-btn{background:none;border:0;color:var(--cream);font-size:12px;letter-spacing:1px}.cart-count{color:var(--gold);margin-left:5px}
+    .hero{min-height:590px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 9%;gap:35px;background:radial-gradient(ellipse at 75% 48%,#29251d 0,transparent 48%)}
+    .eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:25px}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,82px);font-weight:400;line-height:1.05;margin:0 0 22px;max-width:560px}.hero h1 em{color:var(--gold);font-weight:400}.hero p{color:var(--muted);font-size:14px;line-height:1.9;max-width:420px;margin-bottom:34px}
+    .primary-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#171510;padding:16px 27px;border:1px solid var(--gold);text-decoration:none;text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:700;transition:.25s}.primary-btn:hover{background:transparent;color:var(--gold)}
+    .hero-visual{height:460px;position:relative;display:flex;align-items:center;justify-content:center}.hero-visual:before{content:"";position:absolute;width:350px;height:350px;border:1px solid #5d4c30;border-radius:50%;opacity:.45}.hero-visual img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #0009)}
+    .hero-note{position:absolute;right:0;bottom:22px;color:var(--muted);font-size:9px;letter-spacing:2px;text-transform:uppercase;writing-mode:vertical-rl}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 9%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:20px}.trust div{text-align:center;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.trust strong{display:block;color:var(--cream);font-weight:500;margin-bottom:7px;font-size:11px}
+    section.collection{padding:95px 8% 105px}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.section-top h2,.story h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;margin:8px 0}.section-top p{color:var(--muted);font-size:12px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}.filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 17px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold)}
+    .search{background:#191917;border:1px solid var(--line);padding:11px 14px;color:var(--cream);outline:none;min-width:190px;font-size:12px}.search:focus{border-color:var(--gold)}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.product{min-width:0}.product-image{height:330px;background:#1b1a17;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s;mix-blend-mode:screen}.product:hover .product-image img{transform:scale(1.06)}.tag{position:absolute;top:15px;left:15px;background:var(--gold);color:#171510;padding:6px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+    .product-info{padding:18px 2px}.product-line{display:flex;justify-content:space-between;gap:10px;align-items:start}.product h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:400;margin:0 0 7px}.price{color:var(--gold);font-size:13px;white-space:nowrap}.product small{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.add-btn{margin-top:16px;width:100%;padding:12px;background:transparent;border:1px solid var(--line);color:var(--cream);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.add-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .story{padding:85px 10%;background:#191816;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.story-image{height:360px;background:#24221d;overflow:hidden}.story-image img{width:100%;height:100%;object-fit:cover;opacity:.85}.story p{color:var(--muted);font-size:13px;line-height:2;max-width:450px}.story .eyebrow{margin-bottom:15px}
+    .newsletter{text-align:center;padding:85px 20px}.newsletter h2{font-family:'Playfair Display',serif;font-weight:400;font-size:38px;margin:10px 0}.newsletter p{color:var(--muted);font-size:12px;margin-bottom:25px}.newsletter form{display:flex;max-width:440px;margin:auto}.newsletter input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);padding:14px;color:var(--cream);outline:none}.newsletter button{border:1px solid var(--gold);background:var(--gold);padding:0 20px;color:#171510;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    footer{padding:28px 8%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:1px}footer a{color:var(--gold);text-decoration:none}
+    .overlay{position:fixed;inset:0;background:#0009;z-index:20;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}.cart-drawer{position:fixed;z-index:21;right:0;top:0;height:100%;width:min(420px,100%);background:#171715;padding:28px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h2{font-family:'Playfair Display',serif;font-weight:400}.close{background:none;border:0;color:var(--cream);font-size:24px}.cart-items{flex:1;overflow:auto}.cart-item{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-item img{width:78px;height:82px;object-fit:cover;background:#24221d}.cart-item h4{margin:4px 0 8px;font-family:'Playfair Display',serif;font-weight:400}.cart-item p{color:var(--gold);font-size:12px;margin:0}.qty{display:flex;gap:12px;align-items:center;margin-top:10px}.qty button{background:none;border:1px solid var(--line);color:var(--cream);width:23px;height:23px}.remove{margin-left:auto;background:none;border:0;color:var(--muted);font-size:10px}.cart-bottom{border-top:1px solid var(--line);padding-top:20px}.total{display:flex;justify-content:space-between;margin-bottom:18px}.total strong{color:var(--gold)}.checkout{width:100%;border:1px solid var(--gold);background:var(--gold);padding:15px;color:#171510;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:700}.empty{color:var(--muted);text-align:center;padding:45px 0;font-size:13px}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--gold);color:#171510;padding:13px 20px;font-size:11px;z-index:30;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){header{padding:0 5%;height:70px}.logo{font-size:22px}nav{display:none}.hero{grid-template-columns:1fr;padding:65px 8% 30px;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-visual{height:330px}.hero-visual:before{width:260px;height:260px}.trust{padding:22px 5%;gap:10px}.trust div{font-size:8px}.products{grid-template-columns:repeat(2,1fr);gap:18px}.product-image{height:260px}.story{grid-template-columns:1fr;padding:65px 8%;gap:30px}.story-image{height:280px}.section-top{align-items:start;flex-direction:column;gap:10px}section.collection{padding:70px 6%}.search{width:100%}}
+    @media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:190px}.product h3{font-size:16px}.price{font-size:11px}.product-info{padding-top:13px}.hero h1{font-size:49px}.hero-visual{height:270px}.trust{grid-template-columns:1fr;gap:15px}.trust div{font-size:9px}.section-top h2{font-size:36px}footer{flex-direction:column;text-align:center}.filters{gap:7px}.filter{padding:9px 11px;font-size:9px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on all orders over $300</div>
+  <header>
+    <a class="logo" href="#">CHRONO<span>VA</span></a>
+    <nav><a href="#collection">Collection</a><a href="#story">Our story</a><a href="#newsletter">Journal</a></nav>
+    <div class="header-actions"><button class="icon-btn" id="cartOpen" aria-label="Open shopping bag">BAG <span class="cart-count" id="cartCount">0</span></button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">The art of keeping time</div>
+        <h1>Time, <em>refined.</em></h1>
+        <p>Discover a considered collection of watches where precision meets timeless design. Made to be worn. Designed to be remembered.</p>
+        <a class="primary-btn" href="#collection">Explore collection&nbsp; →</a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85" alt="Elegant luxury wristwatch">
+        <div class="hero-note">Crafted for every second</div>
+      </div>
+    </section>
+    <div class="trust">
+      <div><strong>01 / Curated design</strong>Thoughtful timepieces</div>
+      <div><strong>02 / Quality first</strong>Built for everyday life</div>
+      <div><strong>03 / Personal service</strong>Here when you need us</div>
+    </div>
+    <section class="collection" id="collection">
+      <div class="section-top"><div><div class="eyebrow">Find your moment</div><h2>The collection</h2></div><p>Distinctive pieces. Everyday icons.</p></div>
+      <div class="filters">
+        <button class="filter active" data-filter="All">All watches</button><button class="filter" data-filter="Classic">Classic</button><button class="filter" data-filter="Modern">Modern</button><button class="filter" data-filter="Sport">Sport</button>
+        <input class="search" id="search" type="search" placeholder="Search watches..." aria-label="Search watches">
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+    <section class="story" id="story">
+      <div class="story-image"><img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1000&q=85" alt="Watch craftsmanship detail"></div>
+      <div><div class="eyebrow">More than a timepiece</div><h2>Every second<br>has a story.</h2><p>At CHRONOVA, we believe a watch is more than an accessory. It is a quiet expression of character, a companion through milestones, and a reminder to make every moment count.</p><a href="#collection" class="primary-btn">Discover your watch&nbsp; →</a></div>
+    </section>
+    <section class="newsletter" id="newsletter"><div class="eyebrow">The CHRONOVA journal</div><h2>A little more time for you.</h2><p>Sign up for collection updates, stories and considered offers.</p><form id="newsletterForm"><input type="email" placeholder="Your email address" required aria-label="Email address"><button type="submit">Subscribe</button></form></section>
+  </main>
+  <footer><span>© 2026 CHRONOVA. ALL RIGHTS RESERVED.</span><span>TIMELESS BY DESIGN.</span><a href="#collection">BACK TO TOP ↑</a></footer>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-head"><h2>Your bag <span class="cart-count" id="drawerCount">0</span></h2><button class="close" id="cartClose" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="total"><span>Subtotal</span><strong id="subtotal">$0</strong></div><button class="checkout" id="checkout">Continue to checkout</button></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script>
+    const watches = [
+      {id:1,name:'The Heritage',category:'Classic',price:289,image:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85',tag:'Bestseller',detail:'Automatic · 40mm'},
+      {id:2,name:'The Meridian',category:'Modern',price:349,image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85',tag:'New arrival',detail:'Minimal · 38mm'},
+      {id:3,name:'The Vanguard',category:'Sport',price:399,image:'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=800&q=85',tag:'Limited',detail:'Chronograph · 42mm'},
+      {id:4,name:'The Élan',category:'Classic',price:259,image:'https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=800&q=85',tag:'',detail:'Slim profile · 36mm'},
+      {id:5,name:'The Horizon',category:'Modern',price:429,image:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=85',tag:'',detail:'Steel · 41mm'},
+      {id:6,name:'The Explorer',category:'Sport',price:319,image:'https://images.unsplash.com/photo-1619134778706-7015533a6150?auto=format&fit=crop&w=800&q=85',tag:'',detail:'Water resistant · 40mm'}
+    ];
+    let cart = [];
+    let activeFilter = 'All';
+    const money = n => '$' + n.toLocaleString('en-US');
+    const products = document.getElementById('products');
+    function renderProducts(){
+      const term = document.getElementById('search').value.toLowerCase();
+      const filtered = watches.filter(w => (activeFilter==='All'||w.category===activeFilter) && (w.name.toLowerCase().includes(term)||w.category.toLowerCase().includes(term)));
+      products.innerHTML = filtered.length ? filtered.map(w => `<article class="product"><div class="product-image">${w.tag?'<span class="tag">'+w.tag+'</span>':''}<img src="${w.image}" alt="${w.name} watch" loading="lazy"></div><div class="product-info"><div class="product-line"><div><h3>${w.name}</h3><small>${w.detail}</small></div><span class="price">${money(w.price)}</span></div><button class="add-btn" onclick="addToCart(${w.id})">Add to bag&nbsp; +</button></div></article>`).join('') : '<p style="color:var(--muted)">No watches found. Try another search.</p>';
+    }
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();showToast('Added to your bag');}
+    function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);renderCart();}
+    function renderCart(){
+      const count=cart.reduce((s,x)=>s+x.qty,0), total=cart.reduce((s,x)=>s+watches.find(w=>w.id===x.id).price*x.qty,0);
+      document.getElementById('cartCount').textContent=count;document.getElementById('drawerCount').textContent=count;document.getElementById('subtotal').textContent=money(total);
+      document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{const w=watches.find(a=>a.id===x.id);return `<div class="cart-item"><img src="${w.image}" alt=""><div><h4>${w.name}</h4><p>${money(w.price)}</p><div class="qty"><button onclick="changeQty(${w.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${w.id},1)">+</button></div></div><button class="remove" onclick="changeQty(${w.id},-${x.qty})">REMOVE</button></div>`}).join(''):'<div class="empty">Your bag is waiting for its first timepiece.</div>';
+    }
+    function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');}
+    function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');}
+    function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100);}
+    document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;renderProducts();}));
+    document.getElementById('search').addEventListener('input',renderProducts);
+    document.getElementById('cartOpen').addEventListener('click',openCart);document.getElementById('cartClose').addEventListener('click',closeCart);document.getElementById('overlay').addEventListener('click',closeCart);
+    document.getElementById('checkout').addEventListener('click',()=>{if(!cart.length){showToast('Your bag is empty');return;}showToast('Demo store: checkout is not connected yet');});
+    document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();showToast('Thank you for subscribing!');e.target.reset();});
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
