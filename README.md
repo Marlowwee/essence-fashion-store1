@@ -55,6 +55,6 @@ The database has three tables:
 1. Install Python 3.
 2. Open a terminal in the repository folder.
 3. Run `python server.py`.
-4. Open `http://localhost:8000`. The server creates `shop.db` and loads the watches from `database.sql`.
+4. Open `https://essence-fashion-store1-1.onrender.com/`. The server creates `shop.db` and loads the watches from `database.sql`.
 
 **Important:** This is a school demonstration. Checkout does not process payments. The sample registration endpoint uses SHA-256 to demonstrate hashing; a production shop should use Argon2 or bcrypt, HTTPS, secure sessions and stronger validation.
